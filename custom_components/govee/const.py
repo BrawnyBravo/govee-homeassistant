@@ -15,6 +15,7 @@ CONF_DAILY_REQUEST_BUDGET: Final = "daily_request_budget"
 CONF_ENABLE_GROUPS: Final = "enable_groups"
 CONF_ENABLE_SCENES: Final = "enable_scenes"
 CONF_ENABLE_DIY_SCENES: Final = "enable_diy_scenes"
+CONF_ENABLE_ONE_CLICKS: Final = "enable_one_clicks"
 CONF_EXPOSE_TRANSPORT_ENTITIES: Final = "expose_transport_entities"
 CONF_ENABLE_MQTT_CONTROL: Final = "enable_mqtt_control"
 # H6104 advertises BLE, but its light command protocol is not hardware-verified.
@@ -341,6 +342,7 @@ MAX_POLL_INTERVAL: Final = 300
 DEFAULT_ENABLE_GROUPS: Final = False
 DEFAULT_ENABLE_SCENES: Final = True
 DEFAULT_ENABLE_DIY_SCENES: Final = True
+DEFAULT_ENABLE_ONE_CLICKS: Final = False
 DEFAULT_SEGMENT_MODE: Final = "individual"  # "disabled", "grouped", or "individual"
 DEFAULT_EXPOSE_TRANSPORT_ENTITIES: Final = False
 DEFAULT_ENABLE_MQTT_CONTROL: Final = False
@@ -615,7 +617,8 @@ MOVIE_MODE_DREAMVIEW_SKUS: Final = frozenset({"H2A41"})
 # SKUs with no DreamView capability in the Platform API whose video mode is
 # read from the light's own ``aa 05`` status frame (issue #241: the H6099
 # advertises no ``dreamViewToggle``). The switch is created from that alone;
-# ON/OFF go through the ptReal path. The ON frame is unverified on this model.
+# ON/OFF go through the ptReal path; ON uses the H6099 frame in
+# ``DREAMVIEW_FRAME_OVERRIDES`` (api/ble_packet.py).
 FRAME_DREAMVIEW_SKUS: Final = frozenset({"H6099"})
 
 # SKUs that advertise ``dreamViewToggle`` but ignore it: Govee answers HTTP 200
